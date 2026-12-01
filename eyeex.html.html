@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ясный Взгляд — Гимнастика и отдых для глаз</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифт Inter для высокой читаемости -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        // Спокойная, эргономичная для глаз палитра
+                        cream: {
+                            50: '#FAF9F5',
+                            100: '#F3F1E8',
+                            200: '#E6E2D3',
+                        },
+                        sage: {
+                            100: '#E3ECE6',
+                            200: '#C5D8CC',
+                            400: '#7EA88E',
+                            500: '#5C8A6E',
+                            600: '#476E57',
+                            700: '#375644',
+                        },
+                        slateeye: {
+                            700: '#2A3439',
+                            800: '#1E262A',
+                            900: '#151B1E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Плавные переходы между темами и состояниями */
+        body {
+            transition: background-color 0.4s ease, color 0.4s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Скрытие скроллбаров для чистоты интерфейса */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(126, 168, 142, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(126, 168, 142, 0.5);
+        }
+
+        /* Анимация плавного появления экранов */
+        .fade-in {
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-slate-800 dark:bg-slateeye-900 dark:text-cream-100 min-h-screen flex flex-col selection:bg-sage-200 dark:selection:bg-sage-700">
+
+    <!-- Верхняя навигационная панель -->
+    <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between z-10">
+        <button onclick="app.goHome()" class="flex items-center gap-3 group focus:outline-none">
+            <div class="w-10 h-10 rounded-2xl bg-sage-500/15 dark:bg-sage-400/15 flex items-center justify-center text-sage-600 dark:text-sage-400 group-hover:scale-105 transition-transform">
+                <!-- Иконка глаза (SVG) -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </div>
+            <div class="text-left">
+                <span class="font-bold text-lg tracking-tight block leading-none">Ясный Взгляд</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">забота о зрении</span>
+            </div>
+        </button>
+
+        <!-- Настройки звука и темы -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Переключатель звука -->
+            <button id="soundToggleBtn" onclick="app.toggleSound()" aria-label="Переключить звук" 
+                class="p-3 rounded-2xl bg-cream-100 dark:bg-slateeye-800 hover:bg-sage-100 dark:hover:bg-slateeye-700 text-slate-700 dark:text-cream-200 transition-colors flex items-center gap-2 border border-cream-200 dark:border-slateeye-700">
+                <span id="soundIcon"></span>
+                <span id="soundLabel" class="text-sm font-medium hidden sm:inline">Звук вкл</span>
+            </button>
+
+            <!-- Переключатель темы -->
+            <button id="themeToggleBtn" onclick="app.toggleTheme()" aria-label="Переключить тему" 
+                class="p-3 rounded-2xl bg-cream-100 dark:bg-slateeye-800 hover:bg-sage-100 dark:hover:bg-slateeye-700 text-slate-700 dark:text-cream-200 transition-colors flex items-center gap-2 border border-cream-200 dark:border-slateeye-700">
+                <span id="themeIcon"></span>
+                <span id="themeLabel" class="text-sm font-medium hidden sm:inline">Светлая</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Основной контейнер экранов -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col justify-center">
+
+        <!-- ==================== 1. ГЛАВНЫЙ ЭКРАН ==================== -->
+        <section id="homeScreen" class="fade-in space-y-8 py-4">
+            <!-- Приветственный баннер -->
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 dark:bg-sage-700/30 text-sage-700 dark:text-sage-200 text-xs sm:text-sm font-medium">
+                    <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
+                    Снимите напряжение с глаз за пару минут
+                </div>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-800 dark:text-cream-50">
+                    Дайте вашим глазам отдохнуть
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Выберите готовый комплекс упражнений с плавной анимацией и мягкими звуковыми подсказками или потренируйте отдельные мышцы глаз.
+                </p>
+            </div>
+
+            <!-- Готовые программы тренировок -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                <!-- Карточка: Быстрая разминка -->
+                <div class="rounded-3xl bg-cream-100 dark:bg-slateeye-800 p-6 sm:p-7 border border-cream-200 dark:border-slateeye-700 flex flex-col justify-between hover:border-sage-400 dark:hover:border-sage-500 transition-all shadow-sm">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-xl bg-sage-500/15 text-sage-700 dark:text-sage-400 text-xs font-semibold uppercase tracking-wider">
+                                Экспресс • ~1.5 мин
+                            </span>
+                            <span class="text-2xl">⚡</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold">Быстрая разминка</h2>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                            Идеально для короткого перерыва во время работы за компьютером. Снимает спазм аккомодации и увлажняет слизистую.
+                        </p>
+                        <ul class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 space-y-1 pt-1">
+                            <li>• Частое моргание (15 сек)</li>
+                            <li>• Маятник: вверх-вниз и влево-вправо (25 сек)</li>
+                            <li>• Фокусировка «Близко — Далеко» (25 сек)</li>
+                            <li>• Расслабляющий пальминг (25 сек)</li>
+                        </ul>
+                    </div>
+                    <button onclick="app.startPreset('quick')" 
+                        class="mt-6 w-full py-3.5 px-6 rounded-2xl bg-sage-600 hover:bg-sage-700 active:scale-[0.99] text-white font-semibold text-base transition-all shadow-sm flex items-center justify-center gap-2">
+                        <span>Начать быструю разминку</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                    </button>
+                </div>
+
+                <!-- Карточка: Комплексная тренировка -->
+                <div class="rounded-3xl bg-cream-100 dark:bg-slateeye-800 p-6 sm:p-7 border border-cream-200 dark:border-slateeye-700 flex flex-col justify-between hover:border-sage-400 dark:hover:border-sage-500 transition-all shadow-sm">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-semibold uppercase tracking-wider">
+                                Полный курс • ~5 мин
+                            </span>
+                            <span class="text-2xl">🌿</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold">Комплексная тренировка</h2>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                            Глубокая проработка всех глазодвигательных мышц, тренировка фокусировки и полноценное восстановление зрения.
+                        </p>
+                        <ul class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 space-y-1 pt-1">
+                            <li>• Все 8 упражнений по 35–40 секунд</li>
+                            <li>• Круги, восьмерки, диагонали и маятник</li>
+                            <li>• Тренировка аккомодации и глубокий пальминг</li>
+                        </ul>
+                    </div>
+                    <button onclick="app.startPreset('full')" 
+                        class="mt-6 w-full py-3.5 px-6 rounded-2xl bg-slate-800 hover:bg-slate-700 dark:bg-sage-500 dark:hover:bg-sage-400 dark:text-slateeye-900 active:scale-[0.99] text-white font-semibold text-base transition-all shadow-sm flex items-center justify-center gap-2">
+                        <span>Начать полный комплекс</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Выбор отдельных упражнений -->
+            <div class="space-y-4 pt-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 class="text-lg sm:text-xl font-bold">Отдельные упражнения</h3>
+                    <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Нажмите на карточку, чтобы выполнить упражнение (30 сек)</span>
+                </div>
+                
+                <div id="exercisesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <!-- Карточки упражнений генерируются через JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ЭКРАН ТРЕНИРОВКИ ==================== -->
+        <section id="workoutScreen" class="hidden fade-in flex-col h-full space-y-4 py-2">
+            <!-- Верхняя панель прогресса -->
+            <div class="bg-cream-100 dark:bg-slateeye-800 rounded-3xl p-4 sm:p-5 border border-cream-200 dark:border-slateeye-700 space-y-3">
+                <div class="flex items-center justify-between gap-4">
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2">
+                            <span id="stepBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-sage-500/15 text-sage-700 dark:text-sage-400">
+                                Упражнение 1 из 4
+                            </span>
+                            <span id="phaseBadge" class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline"></span>
+                        </div>
+                        <h2 id="exerciseTitle" class="text-lg sm:text-2xl font-bold leading-tight">Название упражнения</h2>
+                    </div>
+
+                    <!-- Таймер текущего упражнения -->
+                    <div class="text-right shrink-0">
+                        <div id="timerDisplay" class="text-2xl sm:text-3xl font-bold tabular-nums text-sage-600 dark:text-sage-400">
+                            00:30
+                        </div>
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">осталось</span>
+                    </div>
+                </div>
+
+                <!-- Общий прогресс-бар -->
+                <div class="w-full h-2.5 bg-cream-200 dark:bg-slateeye-700 rounded-full overflow-hidden">
+                    <div id="totalProgressBar" class="h-full bg-sage-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Текстовая инструкция -->
+            <div class="text-center px-2">
+                <p id="exerciseInstruction" class="text-base sm:text-lg font-medium text-slate-700 dark:text-cream-200">
+                    Следите взглядом за плавно движущейся точкой, не поворачивая голову.
+                </p>
+                <p id="subInstruction" class="text-xs sm:text-sm text-sage-600 dark:text-sage-400 mt-1 font-medium min-h-[1.25rem]">
+                    Направление: по часовой стрелке
+                </p>
+            </div>
+
+            <!-- Игровая / визуальная область Canvas (60 FPS) -->
+            <div id="canvasContainer" class="relative w-full h-[320px] sm:h-[400px] md:h-[440px] rounded-3xl bg-cream-100 dark:bg-slateeye-800 border border-cream-200 dark:border-slateeye-700 overflow-hidden shadow-inner flex items-center justify-center">
+                <canvas id="exerciseCanvas" class="w-full h-full block"></canvas>
+                
+                <!-- Оверлей паузы -->
+                <div id="pauseOverlay" class="hidden absolute inset-0 bg-cream-50/80 dark:bg-slateeye-900/80 backdrop-blur-sm flex flex-col items-center justify-center gap-4 z-10">
+                    <div class="w-16 h-16 rounded-full bg-sage-500/20 text-sage-600 dark:text-sage-400 flex items-center justify-center">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </div>
+                    <p class="text-xl font-bold">Тренировка на паузе</p>
+                    <button onclick="app.togglePause()" class="px-6 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold transition-colors">
+                        Продолжить
+                    </button>
+                </div>
+            </div>
+
+            <!-- Кнопки управления -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <button id="pauseBtn" onclick="app.togglePause()" 
+                    class="flex-1 sm:flex-initial min-w-[140px] py-3.5 px-6 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold transition-all flex items-center justify-center gap-2 shadow-sm">
+                    <span id="pauseBtnIcon">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </span>
+                    <span id="pauseBtnText">Пауза</span>
+                </button>
+
+                <button onclick="app.skipExercise()" 
+                    class="flex-1 sm:flex-initial min-w-[140px] py-3.5 px-6 rounded-2xl bg-cream-100 dark:bg-slateeye-800 hover:bg-cream-200 dark:hover:bg-slateeye-700 text-slate-700 dark:text-cream-100 font-semibold border border-cream-200 dark:border-slateeye-700 transition-all flex items-center justify-center gap-2">
+                    <span>Пропустить</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5"/></svg>
+                </button>
+
+                <button onclick="app.finishWorkout(true)" 
+                    class="w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-transparent hover:bg-rose-500/10 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 font-medium transition-all flex items-center justify-center gap-2">
+                    <span>Завершить</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ЭКРАН ЗАВЕРШЕНИЯ ==================== -->
+        <section id="completeScreen" class="hidden fade-in max-w-2xl mx-auto w-full py-6">
+            <div class="rounded-3xl bg-cream-100 dark:bg-slateeye-800 p-6 sm:p-10 border border-cream-200 dark:border-slateeye-700 text-center space-y-6 shadow-sm">
+                <!-- Иконка успеха -->
+                <div class="w-20 h-20 rounded-full bg-sage-500/20 text-sage-600 dark:text-sage-400 mx-auto flex items-center justify-center">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-bold">Отличная работа!</h2>
+                    <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
+                        Ваши глаза получили заслуженный отдых и мягкую нагрузку. Медленно моргните пару раз, возвращаясь к делам.
+                    </p>
+                </div>
+
+                <!-- Статистика разминки -->
+                <div class="grid grid-cols-2 gap-4 py-2">
+                    <div class="rounded-2xl bg-cream-50 dark:bg-slateeye-900 p-4 border border-cream-200 dark:border-slateeye-700">
+                        <div id="statExercises" class="text-2xl sm:text-3xl font-bold text-sage-600 dark:text-sage-400">4</div>
+                        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Упражнений выполнено</div>
+                    </div>
+                    <div class="rounded-2xl bg-cream-50 dark:bg-slateeye-900 p-4 border border-cream-200 dark:border-slateeye-700">
+                        <div id="statDuration" class="text-2xl sm:text-3xl font-bold text-sage-600 dark:text-sage-400">1 мин 30 с</div>
+                        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Время заботы о зрении</div>
+                    </div>
+                </div>
+
+                <!-- Совет по гигиене зрения -->
+                <div class="rounded-2xl bg-sage-100/70 dark:bg-sage-700/20 p-5 text-left border border-sage-200 dark:border-sage-700/40 space-y-1.5">
+                    <div class="flex items-center gap-2 text-sage-700 dark:text-sage-300 font-semibold text-sm">
+                        <span>💡</span>
+                        <span>Совет по гигиене зрения</span>
+                    </div>
+                    <p id="visionTipText" class="text-sm text-slate-700 dark:text-cream-200 leading-relaxed">
+                        Правило 20-20-20: каждые 20 минут работы за экраном отводите взгляд на объект, находящийся на расстоянии 20 футов (около 6 метров), минимум на 20 секунд.
+                    </p>
+                </div>
+
+                <!-- Кнопки действий -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="app.restartLastWorkout()" 
+                        class="flex-1 py-3.5 px-6 rounded-2xl bg-cream-200/70 dark:bg-slateeye-700 hover:bg-cream-200 dark:hover:bg-slateeye-600 font-semibold transition-colors">
+                        Повторить тренировку
+                    </button>
+                    <button onclick="app.goHome()" 
+                        class="flex-1 py-3.5 px-6 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold transition-colors shadow-sm">
+                        На главный экран
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Футер -->
+    <footer class="w-full max-w-5xl mx-auto px-4 py-4 text-center text-xs text-slate-400 dark:text-slate-500">
+        Выполняйте упражнения плавно и без дискомфорта. При появлении боли прекратите тренировку.
+    </footer>
+
+    <!-- ==================== ЛОГИКА ПРИЛОЖЕНИЯ ==================== -->
+    <script>
+        /**
+         * Звуковой движок на базе Web Audio API.
+         * Генерирует мягкие, не раздражающие слух синусоидальные и треугольные тоны
+         * без необходимости загрузки внешних аудиофайлов.
+         */
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) {
+                        this.ctx = new AudioContext();
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            // Мягкий тон для смены направления или фазы дыхания/моргания
+            playSoftTick(freq = 440, duration = 0.25, volume = 0.08) {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    // Плавная огибающая (ADSR) для отсутствия щелчков
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(volume, now + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + duration + 0.02);
+                } catch (e) {
+                    console.warn('Audio error:', e);
+                }
+            }
+
+            // Приятный аккорд при переходе к следующему упражнению
+            playTransition() {
+                if (!this.enabled) return;
+                this.playSoftTick(523.25, 0.35, 0.07); // C5
+                setTimeout(() => this.playSoftTick(659.25, 0.45, 0.06), 120); // E5
+            }
+
+            // Мелодичное завершение всей тренировки
+            playComplete() {
+                if (!this.enabled) return;
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    setTimeout(() => this.playSoftTick(freq, 0.6, 0.07), idx * 140);
+                });
+            }
+        }
+
+        /**
+         * База упражнений с параметрами отрисовки и инструкциями
+         */
+        const EXERCISES_DB = {
+            blink: {
+                id: 'blink',
+                title: 'Частое моргание',
+                shortDesc: 'Увлажнение и снятие сухости глаз',
+                icon: '👁️',
+                defaultDuration: 25,
+                instruction: 'Легко и быстро моргайте в течение нескольких секунд, затем мягко закройте глаза для отдыха.',
+            },
+            pendulum: {
+                id: 'pendulum',
+                title: 'Маятник (Вверх-Вниз / Влево-Вправо)',
+                shortDesc: 'Разминка прямых мышц глаза',
+                icon: '↔️',
+                defaultDuration: 35,
+                instruction: 'Двигайте глазами строго за точкой. Голова остается неподвижной.',
+            },
+            circle: {
+                id: 'circle',
+                title: 'Движение по кругу',
+                shortDesc: 'Плавное вращение по и против часовой',
+                icon: '🔄',
+                defaultDuration: 40,
+                instruction: 'Описывайте взглядом плавный круг максимального комфортного радиуса.',
+            },
+            infinity_h: {
+                id: 'infinity_h',
+                title: 'Горизонтальная восьмерка',
+                shortDesc: 'Снятие статического напряжения',
+                icon: '♾️',
+                defaultDuration: 35,
+                instruction: 'Плавно ведите взгляд по траектории знака бесконечности.',
+            },
+            infinity_v: {
+                id: 'infinity_v',
+                title: 'Вертикальная восьмерка',
+                shortDesc: 'Координация глазодвигательных мышц',
+                icon: '⏳',
+                defaultDuration: 35,
+                instruction: 'Следите за точкой, вырисовывающей вертикальную восьмерку.',
+            },
+            diagonals: {
+                id: 'diagonals',
+                title: 'Диагонали',
+                shortDesc: 'Тренировка косых мышц глаза',
+                icon: '↗️',
+                defaultDuration: 35,
+                instruction: 'Переводите взгляд из одного угла в противоположный по диагонали.',
+            },
+            focus: {
+                id: 'focus',
+                title: 'Близко — Далеко',
+                shortDesc: 'Тренировка фокусировки (аккомодации)',
+                icon: '🎯',
+                defaultDuration: 35,
+                instruction: 'Сфокусируйтесь на центральной точке круга, ощущая приближение и удаление.',
+            },
+            palming: {
+                id: 'palming',
+                title: 'Пальминг и дыхание',
+                shortDesc: 'Глубокое расслабление зрительного нерва',
+                icon: '🤲',
+                defaultDuration: 40,
+                instruction: 'Разотрите ладони до тепла, мягко прикройте ими закрытые глаза и спокойно дышите.',
+            }
+        };
+
+        /**
+         * Полезные советы по гигиене зрения для финального экрана
+         */
+        const VISION_TIPS = [
+            'Правило 20-20-20: каждые 20 минут работы за экраном смотрите на объект в 6 метрах от вас в течение 20 секунд.',
+            'Следите за частотой моргания: при чтении с экрана мы моргаем в 2–3 раза реже, что вызывает сухость роговицы.',
+            'Располагайте монитор на расстоянии вытянутой руки (50–70 см), а его верхний край должен находиться на уровне глаз или чуть ниже.',
+            'Избегайте резкого контраста между яркостью экрана и освещением в комнате — в темноте включайте мягкий фоновый свет.',
+            'Пейте достаточно чистой воды в течение дня: общее обезвоживание организма напрямую влияет на слезную пленку глаза.'
+        ];
+
+        /**
+         * Основной контроллер приложения
+         */
+        class EyeGymApp {
+            constructor() {
+                this.sound = new SoundEngine();
+                this.isDark = false;
+                
+                // Состояние тренировки
+                this.queue = [];
+                this.currentIndex = 0;
+                this.isPaused = false;
+                this.isRunning = false;
+                this.lastConfig = null;
+
+                // Тайминги
+                this.exerciseElapsed = 0; // в секундах
+                this.totalElapsed = 0;    // общее затраченное время
+                this.lastFrameTime = 0;
+                this.animationFrameId = null;
+                this.lastPhaseKey = '';   // для отслеживания смены фаз и подачи звукового сигнала
+
+                // Canvas
+                this.canvas = document.getElementById('exerciseCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.dpr = window.devicePixelRatio || 1;
+
+                this.initTheme();
+                this.renderHomeGrid();
+                this.updateHeaderControls();
+                this.setupResizeListener();
+            }
+
+            // Инициализация темы (учитывает системные настройки)
+            initTheme() {
+                const savedTheme = localStorage.getItem('eye_gym_theme');
+                if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    this.isDark = true;
+                    document.documentElement.classList.add('dark');
+                } else {
+                    this.isDark = false;
+                    document.documentElement.classList.remove('dark');
+                }
+            }
+
+            toggleTheme() {
+                this.isDark = !this.isDark;
+                document.documentElement.classList.toggle('dark', this.isDark);
+                localStorage.setItem('eye_gym_theme', this.isDark ? 'dark' : 'light');
+                this.updateHeaderControls();
+            }
+
+            toggleSound() {
+                this.sound.enabled = !this.sound.enabled;
+                if (this.sound.enabled) {
+                    this.sound.playSoftTick(587.33, 0.2, 0.06);
+                }
+                this.updateHeaderControls();
+            }
+
+            updateHeaderControls() {
+                const soundIcon = document.getElementById('soundIcon');
+                const soundLabel = document.getElementById('soundLabel');
+                const themeIcon = document.getElementById('themeIcon');
+                const themeLabel = document.getElementById('themeLabel');
+
+                if (this.sound.enabled) {
+                    soundIcon.innerHTML = `<svg class="w-5 h-5 text-sage-600 dark:text-sage-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg>`;
+                    soundLabel.textContent = 'Звук вкл';
+                } else {
+                    soundIcon.innerHTML = `<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg>`;
+                    soundLabel.textContent = 'Без звука';
+                }
+
+                if (this.isDark) {
+                    themeIcon.innerHTML = `<svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>`;
+                    themeLabel.textContent = 'Тёмная';
+                } else {
+                    themeIcon.innerHTML = `<svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>`;
+                    themeLabel.textContent = 'Светлая';
+                }
+            }
+
+            // Отрисовка сетки отдельных упражнений на главном экране
+            renderHomeGrid() {
+                const grid = document.getElementById('exercisesGrid');
+                grid.innerHTML = '';
+
+                Object.values(EXERCISES_DB).forEach(ex => {
+                    const card = document.createElement('button');
+                    card.onclick = () => this.startSingleExercise(ex.id);
+                    card.className = 'text-left p-4 rounded-2xl bg-cream-100 dark:bg-slateeye-800 hover:bg-sage-100/70 dark:hover:bg-slateeye-700 border border-cream-200 dark:border-slateeye-700 hover:border-sage-400 dark:hover:border-sage-500 transition-all flex flex-col justify-between gap-3 group active:scale-[0.98]';
+                    
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between w-full">
+                            <span class="text-2xl p-2 rounded-xl bg-cream-50 dark:bg-slateeye-900 border border-cream-200 dark:border-slateeye-700 group-hover:scale-105 transition-transform">${ex.icon}</span>
+                            <span class="text-xs font-medium text-sage-600 dark:text-sage-400 bg-sage-500/10 px-2 py-1 rounded-lg">30 сек</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm sm:text-base text-slate-800 dark:text-cream-100 leading-snug">${ex.title}</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${ex.shortDesc}</p>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            // Переключение видимых экранов
+            showScreen(screenId) {
+                ['homeScreen', 'workoutScreen', 'completeScreen'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (id === screenId) {
+                        el.classList.remove('hidden');
+                        if (id === 'workoutScreen') el.classList.add('flex');
+                    } else {
+                        el.classList.add('hidden');
+                        el.classList.remove('flex');
+                    }
+                });
+            }
+
+            goHome() {
+                this.stopLoop();
+                this.isRunning = false;
+                this.showScreen('homeScreen');
+            }
+
+            // Запуск готового пресета ('quick' или 'full')
+            startPreset(type) {
+                this.sound.init();
+                this.lastConfig = { mode: 'preset', type };
+
+                let plan = [];
+                if (type === 'quick') {
+                    plan = [
+                        { ...EXERCISES_DB.blink, duration: 15 },
+                        { ...EXERCISES_DB.pendulum, duration: 25 },
+                        { ...EXERCISES_DB.focus, duration: 25 },
+                        { ...EXERCISES_DB.palming, duration: 25 }
+                    ];
+                } else {
+                    plan = [
+                        { ...EXERCISES_DB.blink, duration: 25 },
+                        { ...EXERCISES_DB.pendulum, duration: 40 },
+                        { ...EXERCISES_DB.circle, duration: 40 },
+                        { ...EXERCISES_DB.infinity_h, duration: 35 },
+                        { ...EXERCISES_DB.infinity_v, duration: 35 },
+                        { ...EXERCISES_DB.diagonals, duration: 40 },
+                        { ...EXERCISES_DB.focus, duration: 40 },
+                        { ...EXERCISES_DB.palming, duration: 45 }
+                    ];
+                }
+
+                this.beginQueue(plan);
+            }
+
+            // Запуск одного выбранного упражнения
+            startSingleExercise(exerciseId) {
+                this.sound.init();
+                this.lastConfig = { mode: 'single', exerciseId };
+                const ex = EXERCISES_DB[exerciseId];
+                if (!ex) return;
+
+                this.beginQueue([{ ...ex, duration: 30 }]);
+            }
+
+            restartLastWorkout() {
+                if (!this.lastConfig) {
+                    this.goHome();
+                    return;
+                }
+                if (this.lastConfig.mode === 'preset') {
+                    this.startPreset(this.lastConfig.type);
+                } else {
+                    this.startSingleExercise(this.lastConfig.exerciseId);
+                }
+            }
+
+            beginQueue(plan) {
+                this.queue = plan;
+                this.currentIndex = 0;
+                this.totalElapsed = 0;
+                this.isPaused = false;
+                this.isRunning = true;
+
+                this.showScreen('workoutScreen');
+                this.resizeCanvas();
+                this.loadCurrentExercise();
+                this.sound.playSoftTick(523.25, 0.3, 0.07);
+
+                this.lastFrameTime = performance.now();
+                this.startLoop();
+            }
+
+            loadCurrentExercise() {
+                const current = this.queue[this.currentIndex];
+                this.exerciseElapsed = 0;
+                this.lastPhaseKey = '';
+
+                document.getElementById('stepBadge').textContent = `Упражнение ${this.currentIndex + 1} из ${this.queue.length}`;
+                document.getElementById('exerciseTitle').textContent = current.title;
+                document.getElementById('exerciseInstruction').textContent = current.instruction;
+                document.getElementById('subInstruction').textContent = '';
+
+                this.updatePauseUI();
+                this.updateTimerAndProgress();
+            }
+
+            togglePause() {
+                if (!this.isRunning) return;
+                this.isPaused = !this.isPaused;
+                this.updatePauseUI();
+                if (!this.isPaused) {
+                    this.lastFrameTime = performance.now();
+                }
+            }
+
+            updatePauseUI() {
+                const overlay = document.getElementById('pauseOverlay');
+                const btnText = document.getElementById('pauseBtnText');
+                const btnIcon = document.getElementById('pauseBtnIcon');
+
+                if (this.isPaused) {
+                    overlay.classList.remove('hidden');
+                    btnText.textContent = 'Продолжить';
+                    btnIcon.innerHTML = `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+                } else {
+                    overlay.classList.add('hidden');
+                    btnText.textContent = 'Пауза';
+                    btnIcon.innerHTML = `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`;
+                }
+            }
+
+            skipExercise() {
+                if (!this.isRunning) return;
+                if (this.currentIndex < this.queue.length - 1) {
+                    this.currentIndex++;
+                    this.sound.playTransition();
+                    this.loadCurrentExercise();
+                } else {
+                    this.finishWorkout(false);
+                }
+            }
+
+            finishWorkout(earlyExit = false) {
+                this.stopLoop();
+                this.isRunning = false;
+
+                if (!earlyExit) {
+                    this.sound.playComplete();
+                }
+
+                // Подсчет статистики
+                const completedCount = earlyExit ? this.currentIndex : this.queue.length;
+                const totalSec = Math.max(1, Math.round(this.totalElapsed));
+                const mins = Math.floor(totalSec / 60);
+                const secs = totalSec % 60;
+
+                document.getElementById('statExercises').textContent = `${completedCount} из ${this.queue.length}`;
+                document.getElementById('statDuration').textContent = mins > 0 
+                    ? `${mins} мин ${secs} с` 
+                    : `${secs} сек`;
+
+                // Случайный совет по гигиене зрения
+                const randomTip = VISION_TIPS[Math.floor(Math.random() * VISION_TIPS.length)];
+                document.getElementById('visionTipText').textContent = randomTip;
+
+                this.showScreen('completeScreen');
+            }
+
+            // Адаптивный ресайз Canvas под размер контейнера с учетом Retina (DPR)
+            setupResizeListener() {
+                window.addEventListener('resize', () => {
+                    if (this.isRunning) {
+                        this.resizeCanvas();
+                    }
+                });
+            }
+
+            resizeCanvas() {
+                const container = document.getElementById('canvasContainer');
+                if (!container) return;
+                const rect = container.getBoundingClientRect();
+                this.dpr = window.devicePixelRatio || 1;
+                this.canvas.width = rect.width * this.dpr;
+                this.canvas.height = rect.height * this.dpr;
+                this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+            }
+
+            startLoop() {
+                this.stopLoop();
+                const tick = (now) => {
+                    const dt = (now - this.lastFrameTime) / 1000;
+                    this.lastFrameTime = now;
+
+                    if (!this.isPaused && this.isRunning) {
+                        // Защита от скачков времени при сворачивании вкладки
+                        const safeDt = Math.min(dt, 0.1);
+                        this.exerciseElapsed += safeDt;
+                        this.totalElapsed += safeDt;
+
+                        const current = this.queue[this.currentIndex];
+                        if (this.exerciseElapsed >= current.duration) {
+                            if (this.currentIndex < this.queue.length - 1) {
+                                this.currentIndex++;
+                                this.sound.playTransition();
+                                this.loadCurrentExercise();
+                            } else {
+                                this.finishWorkout(false);
+                                return;
+                            }
+                        } else {
+                            this.updateTimerAndProgress();
+                        }
+                    }
+
+                    if (this.isRunning) {
+                        this.renderCanvas();
+                        this.animationFrameId = requestAnimationFrame(tick);
+                    }
+                };
+                this.animationFrameId = requestAnimationFrame(tick);
+            }
+
+            stopLoop() {
+                if (this.animationFrameId) {
+                    cancelAnimationFrame(this.animationFrameId);
+                    this.animationFrameId = null;
+                }
+            }
+
+            updateTimerAndProgress() {
+                const current = this.queue[this.currentIndex];
+                const remaining = Math.max(0, Math.ceil(current.duration - this.exerciseElapsed));
+                
+                const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+                const secs = String(remaining % 60).padStart(2, '0');
+                document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+
+                // Общий прогресс по всем упражнениям очереди
+                const totalDuration = this.queue.reduce((acc, item) => acc + item.duration, 0);
+                const passedBefore = this.queue.slice(0, this.currentIndex).reduce((acc, item) => acc + item.duration, 0);
+                const progressPct = Math.min(100, ((passedBefore + this.exerciseElapsed) / totalDuration) * 100);
+                document.getElementById('totalProgressBar').style.width = `${progressPct}%`;
+            }
+
+            // Проверка смены фазы для мягкого звукового сигнала и обновления подписи
+            setPhase(phaseKey, text, freq = 440) {
+                if (this.lastPhaseKey !== phaseKey) {
+                    const isFirst = this.lastPhaseKey === '';
+                    this.lastPhaseKey = phaseKey;
+                    document.getElementById('subInstruction').textContent = text;
+                    if (!isFirst) {
+                        this.sound.playSoftTick(freq, 0.25, 0.06);
+                    }
+                }
+            }
+
+            /**
+             * Отрисовка 60 FPS визуализации для каждого упражнения
+             */
+            renderCanvas() {
+                const width = this.canvas.width / this.dpr;
+                const height = this.canvas.height / this.dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+
+                this.ctx.clearRect(0, 0, width, height);
+
+                const current = this.queue[this.currentIndex];
+                if (!current) return;
+
+                const t = this.exerciseElapsed;
+                const dur = current.duration;
+
+                // Цветовая палитра для Canvas в зависимости от темы
+                const colors = this.isDark ? {
+                    guide: 'rgba(197, 216, 204, 0.14)',
+                    guideStrong: 'rgba(126, 168, 142, 0.28)',
+                    dotOuter: 'rgba(126, 168, 142, 0.25)',
+                    dotMain: '#7EA88E',
+                    dotCore: '#FAF9F5',
+                    text: '#E6E2D3'
+                } : {
+                    guide: 'rgba(92, 138, 110, 0.14)',
+                    guideStrong: 'rgba(92, 138, 110, 0.28)',
+                    dotOuter: 'rgba(92, 138, 110, 0.22)',
+                    dotMain: '#476E57',
+                    dotCore: '#FAF9F5',
+                    text: '#2A3439'
+                };
+
+                const padX = Math.min(width * 0.38, (width / 2) - 36);
+                const padY = Math.min(height * 0.36, (height / 2) - 36);
+
+                switch (current.id) {
+                    case 'circle': {
+                        const r = Math.min(padX, padY);
+                        const half = dur / 2;
+                        const isClockwise = t < half;
+                        this.setPhase(
+                            isClockwise ? 'cw' : 'ccw',
+                            isClockwise ? 'Направление: по часовой стрелке' : 'Направление: против часовой стрелки',
+                            isClockwise ? 440 : 493.88
+                        );
+
+                        // Направляющий круг
+                        this.drawGuideCircle(cx, cy, r, colors.guide);
+
+                        const speed = (Math.PI * 2) / 5.5; // полный оборот за 5.5 сек
+                        const angle = isClockwise
+                            ? -Math.PI / 2 + t * speed
+                            : -Math.PI / 2 - (t - half) * speed;
+
+                        const x = cx + Math.cos(angle) * r;
+                        const y = cy + Math.sin(angle) * r;
+                        this.drawTargetDot(x, y, 16, colors);
+                        break;
+                    }
+
+                    case 'infinity_h': {
+                        this.setPhase('inf_h', 'Следите за точкой по горизонтальной восьмерке');
+                        const rx = padX;
+                        const ry = padY * 0.75;
+
+                        // Отрисовка траектории лемнискаты / фигуры Лиссажу
+                        this.ctx.beginPath();
+                        for (let i = 0; i <= 100; i++) {
+                            const a = (i / 100) * Math.PI * 2;
+                            const px = cx + Math.sin(a) * rx;
+                            const py = cy + Math.sin(2 * a) * ry * 0.65;
+                            if (i === 0) this.ctx.moveTo(px, py);
+                            else this.ctx.lineTo(px, py);
+                        }
+                        this.ctx.strokeStyle = colors.guide;
+                        this.ctx.lineWidth = 3;
+                        this.ctx.stroke();
+
+                        const a = t * 1.15;
+                        const x = cx + Math.sin(a) * rx;
+                        const y = cy + Math.sin(2 * a) * ry * 0.65;
+                        this.drawTargetDot(x, y, 16, colors);
+                        break;
+                    }
+
+                    case 'infinity_v': {
+                        this.setPhase('inf_v', 'Следите за точкой по вертикальной восьмерке');
+                        const rx = padX * 0.65;
+                        const ry = padY;
+
+                        this.ctx.beginPath();
+                        for (let i = 0; i <= 100; i++) {
+                            const a = (i / 100) * Math.PI * 2;
+                            const px = cx + Math.sin(2 * a) * rx * 0.65;
+                            const py = cy + Math.sin(a) * ry;
+                            if (i === 0) this.ctx.moveTo(px, py);
+                            else this.ctx.lineTo(px, py);
+                        }
+                        this.ctx.strokeStyle = colors.guide;
+                        this.ctx.lineWidth = 3;
+                        this.ctx.stroke();
+
+                        const a = t * 1.15;
+                        const x = cx + Math.sin(2 * a) * rx * 0.65;
+                        const y = cy + Math.sin(a) * ry;
+                        this.drawTargetDot(x, y, 16, colors);
+                        break;
+                    }
+
+                    case 'pendulum': {
+                        const half = dur / 2;
+                        const isVertical = t < half;
+                        this.setPhase(
+                            isVertical ? 'vert' : 'horiz',
+                            isVertical ? 'Движение: Вверх — Вниз' : 'Движение: Влево — Вправо',
+                            isVertical ? 440 : 523.25
+                        );
+
+                        if (isVertical) {
+                            this.drawGuideLine(cx, cy - padY, cx, cy + padY, colors.guide);
+                            const y = cy - Math.cos(t * 1.8) * padY;
+                            this.drawTargetDot(cx, y, 16, colors);
+                        } else {
+                            this.drawGuideLine(cx - padX, cy, cx + padX, cy, colors.guide);
+                            const x = cx - Math.cos((t - half) * 1.8) * padX;
+                            this.drawTargetDot(x, cy, 16, colors);
+                        }
+                        break;
+                    }
+
+                    case 'diagonals': {
+                        const half = dur / 2;
+                        const firstDiag = t < half;
+                        this.setPhase(
+                            firstDiag ? 'diag1' : 'diag2',
+                            firstDiag ? 'Диагональ: Левый верх — Правый низ' : 'Диагональ: Правый верх — Левый низ',
+                            firstDiag ? 440 : 523.25
+                        );
+
+                        if (firstDiag) {
+                            this.drawGuideLine(cx - padX, cy - padY, cx + padX, cy + padY, colors.guide);
+                            const progress = -Math.cos(t * 1.6); // от -1 до 1
+                            const x = cx + progress * padX;
+                            const y = cy + progress * padY;
+                            this.drawTargetDot(x, y, 16, colors);
+                        } else {
+                            this.drawGuideLine(cx + padX, cy - padY, cx - padX, cy + padY, colors.guide);
+                            const progress = -Math.cos((t - half) * 1.6);
+                            const x = cx - progress * padX;
+                            const y = cy + progress * padY;
+                            this.drawTargetDot(x, y, 16, colors);
+                        }
+                        break;
+                    }
+
+                    case 'focus': {
+                        // Плавный цикл: 4 сек приближение, 4 сек удаление
+                        const cycle = (t % 8) / 8; // 0..1
+                        const wave = (1 - Math.cos(cycle * Math.PI * 2)) / 2; // 0 -> 1 -> 0
+                        const isApproaching = cycle < 0.5;
+
+                        this.setPhase(
+                            isApproaching ? 'near' : 'far',
+                            isApproaching ? 'Объект приближается — удерживайте четкий фокус в центре' : 'Объект удаляется — расслабьте хрусталик',
+                            isApproaching ? 493.88 : 392.00
+                        );
+
+                        const minR = 16;
+                        const maxR = Math.min(padX, padY) * 0.95;
+                        const currentR = minR + wave * (maxR - minR);
+
+                        // Концентрические кольца глубины
+                        this.drawGuideCircle(cx, cy, maxR, colors.guide);
+                        this.drawGuideCircle(cx, cy, (maxR + minR) / 2, colors.guide);
+
+                        // Основной меняющийся круг
+                        this.ctx.beginPath();
+                        this.ctx.arc(cx, cy, currentR, 0, Math.PI * 2);
+                        this.ctx.fillStyle = colors.dotOuter;
+                        this.ctx.fill();
+                        this.ctx.lineWidth = 3;
+                        this.ctx.strokeStyle = colors.dotMain;
+                        this.ctx.stroke();
+
+                        // Четкий контрастный центр для фиксации взгляда
+                        this.drawTargetDot(cx, cy, 8, colors);
+                        break;
+                    }
+
+                    case 'blink': {
+                        // Цикл 10 секунд: 6 сек частое моргание, 4 сек мягко закрыть глаза
+                        const mod = t % 10;
+                        const isBlinking = mod < 6;
+
+                        this.setPhase(
+                            isBlinking ? 'blink_fast' : 'blink_rest',
+                            isBlinking ? 'Быстро и легко моргайте, как взмахи крыльев бабочки' : 'Мягко закройте глаза и расслабьте веки',
+                            isBlinking ? 523.25 : 349.23
+                        );
+
+                        const openness = isBlinking
+                            ? 0.25 + 0.75 * Math.abs(Math.sin(t * 7.5))
+                            : 0.04;
+
+                        this.drawEyeSymbol(cx, cy, Math.min(110, padX * 0.7), openness, colors);
+                        break;
+                    }
+
+                    case 'palming': {
+                        // Дыхательный ритм: 4 сек вдох, 4 сек выдох
+                        const breathCycle = (t % 8) / 8;
+                        const isInhale = breathCycle < 0.5;
+                        const breathWave = (1 - Math.cos(breathCycle * Math.PI * 2)) / 2;
+
+                        this.setPhase(
+                            isInhale ? 'inhale' : 'exhale',
+                            isInhale ? 'Глубокий спокойный вдох носом... глаза закрыты' : 'Медленный плавный выдох... отпустите всё напряжение',
+                            isInhale ? 392.00 : 329.63
+                        );
+
+                        const baseR = Math.min(padX, padY) * 0.45;
+                        const pulseR = baseR + breathWave * (baseR * 0.75);
+
+                        // Мягкие расходящиеся волны
+                        for (let i = 3; i >= 1; i--) {
+                            this.ctx.beginPath();
+                            this.ctx.arc(cx, cy, pulseR * (1 + i * 0.16), 0, Math.PI * 2);
+                            this.ctx.fillStyle = this.isDark
+                                ? `rgba(126, 168, 142, ${0.06 / i})`
+                                : `rgba(92, 138, 110, ${0.08 / i})`;
+                            this.ctx.fill();
+                        }
+
+                        // Центральная дыхательная сфера
+                        this.ctx.beginPath();
+                        this.ctx.arc(cx, cy, pulseR, 0, Math.PI * 2);
+                        this.ctx.fillStyle = colors.dotOuter;
+                        this.ctx.fill();
+                        this.ctx.lineWidth = 2;
+                        this.ctx.strokeStyle = colors.guideStrong;
+                        this.ctx.stroke();
+
+                        // Текст ритма дыхания внутри сферы
+                        this.ctx.fillStyle = colors.text;
+                        this.ctx.font = '600 18px Inter, sans-serif';
+                        this.ctx.textAlign = 'center';
+                        this.ctx.textBaseline = 'middle';
+                        this.ctx.fillText(isInhale ? 'Вдох...' : 'Выдох...', cx, cy);
+                        break;
+                    }
+                }
+            }
+
+            // Вспомогательные методы отрисовки на Canvas
+            drawGuideCircle(x, y, r, color) {
+                this.ctx.beginPath();
+                this.ctx.arc(x, y, r, 0, Math.PI * 2);
+                this.ctx.strokeStyle = color;
+                this.ctx.lineWidth = 2;
+                this.ctx.setLineDash([6, 6]);
+                this.ctx.stroke();
+                this.ctx.setLineDash([]);
+            }
+
+            drawGuideLine(x1, y1, x2, y2, color) {
+                this.ctx.beginPath();
+                this.ctx.moveTo(x1, y1);
+                this.ctx.lineTo(x2, y2);
+                this.ctx.strokeStyle = color;
+                this.ctx.lineWidth = 3;
+                this.ctx.lineCap = 'round';
+                this.ctx.setLineDash([8, 8]);
+                this.ctx.stroke();
+                this.ctx.setLineDash([]);
+            }
+
+            drawTargetDot(x, y, radius, colors) {
+                // Внешний мягкий ореол для комфорта фокусировки
+                this.ctx.beginPath();
+                this.ctx.arc(x, y, radius * 1.9, 0, Math.PI * 2);
+                this.ctx.fillStyle = colors.dotOuter;
+                this.ctx.fill();
+
+                // Основной круг
+                this.ctx.beginPath();
+                this.ctx.arc(x, y, radius, 0, Math.PI * 2);
+                this.ctx.fillStyle = colors.dotMain;
+                this.ctx.fill();
+
+                // Контрастный центр для точной фиксации взгляда
+                this.ctx.beginPath();
+                this.ctx.arc(x, y, radius * 0.35, 0, Math.PI * 2);
+                this.ctx.fillStyle = colors.dotCore;
+                this.ctx.fill();
+            }
+
+            drawEyeSymbol(cx, cy, w, openness, colors) {
+                const h = w * 0.55 * openness;
+
+                // Контур век
+                this.ctx.beginPath();
+                this.ctx.moveTo(cx - w, cy);
+                this.ctx.quadraticCurveTo(cx, cy - h * 1.8, cx + w, cy);
+                this.ctx.quadraticCurveTo(cx, cy + h * 1.8, cx - w, cy);
+                this.ctx.closePath();
+
+                this.ctx.fillStyle = colors.dotOuter;
+                this.ctx.fill();
+                this.ctx.lineWidth = 3;
+                this.ctx.strokeStyle = colors.dotMain;
+                this.ctx.stroke();
+
+                // Зрачок (виден, когда глаз приоткрыт)
+                if (openness > 0.15) {
+                    const pupilR = Math.min(w * 0.28, h * 0.85);
+                    this.ctx.beginPath();
+                    this.ctx.arc(cx, cy, pupilR, 0, Math.PI * 2);
+                    this.ctx.fillStyle = colors.dotMain;
+                    this.ctx.fill();
+                }
+            }
+        }
+
+        // Запуск приложения после загрузки DOM
+        window.addEventListener('DOMContentLoaded', () => {
+            window.app = new EyeGymApp();
+        });
+    </script>
+</body>
+</html>
